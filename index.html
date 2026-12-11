@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kuis KBU – IPS Kelas VIII</title>
+<meta name="description" content="Kuis singkat IPS Kelas VIII tentang Potensi Pengembangan Kawasan Bandung Utara (KBU): 5 soal, ada waktu per soal dan skor akhir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --cream:#F8F1DE; --cream-2:#F1E7C8;
+  --deep:#0E4D36; --olive:#455D29; --green:#3FA37C; --teal:#3B6F7C; --gold:#D9A441;
+  --ink:#1F3A28; --muted:#5C6F5F; --line:#DCE6CF;
+  --ok:#237A4B; --ok-bg:#E3F4E8; --bad:#B23A28; --bad-bg:#FBE7E2;
+  --head:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:var(--body); color:var(--ink); background:var(--cream);
+  background-image:radial-gradient(rgba(69,93,41,.07) 1.2px, transparent 1.4px);
+  background-size:22px 22px;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  font-size:17px; line-height:1.5;
+}
+.hills{position:fixed;left:0;right:0;bottom:0;height:160px;z-index:0;pointer-events:none}
+.hills svg{width:100%;height:100%;display:block}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:20px 16px 190px}
+h1,h2,h3{font-family:var(--head);margin:0;line-height:1.15}
+.pill{
+  display:block;background:var(--olive);color:#fff;font-family:var(--head);font-weight:600;
+  text-align:center;border-radius:999px;padding:14px 22px;font-size:1.35rem;margin:0 0 18px;
+}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 18px rgba(31,77,46,.12)}
+.screen[hidden]{display:none}
+
+/* Identitas */
+.intro-title{font-size:2rem;color:var(--deep);margin-bottom:6px}
+.intro-sub{color:var(--muted);margin:0 0 18px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
+.facts li{background:#E9F2E1;color:var(--deep);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.92rem}
+label{display:block;font-weight:800;margin:0 0 6px}
+input[type=text]{
+  width:100%;font:inherit;font-size:1.05rem;padding:13px 14px;border:2px solid var(--line);border-radius:14px;
+  background:#fff;color:var(--ink);margin-bottom:16px;
+}
+input[type=text]:focus{outline:3px solid rgba(63,163,124,.4);border-color:var(--green)}
+.hint{color:var(--bad);font-weight:800;min-height:1.4em;margin:-6px 0 10px;font-size:.95rem}
+.btn{
+  display:block;width:100%;border:0;border-radius:14px;padding:15px 18px;font-family:var(--head);font-weight:600;
+  font-size:1.15rem;color:#fff;background:var(--green);cursor:pointer;box-shadow:0 4px 0 #2B7C5C;
+}
+.btn:hover{background:#38956F}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #2B7C5C}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.alt{background:#fff;color:var(--deep);border:2px solid var(--green);box-shadow:none}
+.btn.alt:hover{background:#EEF7F1}
+
+/* Kuis */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-weight:800}
+.who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.chips{display:flex;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.92rem}
+.timer{position:relative;height:30px;border-radius:999px;background:#DCEBE6;overflow:hidden;margin-bottom:14px;border:1px solid #BFD9D2}
+.timer-fill{position:absolute;inset:0 auto 0 0;width:100%;background:var(--teal);transition:background .3s}
+.timer-fill.warn{background:var(--gold)}
+.timer-fill.low{background:var(--bad)}
+.timer-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.qno{color:var(--teal);font-weight:800;margin-bottom:6px}
+.q{font-family:var(--head);font-weight:500;font-size:1.28rem;margin-bottom:16px;line-height:1.35}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-weight:700;
+  background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;
+}
+.opt .k{
+  flex:none;width:30px;height:30px;border-radius:50%;background:#E9F2E1;color:var(--deep);
+  display:grid;place-items:center;font-family:var(--head);font-weight:600
+}
+.opt:hover:not(:disabled){border-color:var(--green);background:#F5FBF7}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .k{background:var(--bad);color:#fff}
+.opt .tag{margin-left:auto;flex:none;font-size:.85rem;font-weight:800;padding-left:8px}
+.opt.ok .tag{color:var(--ok)} .opt.bad .tag{color:var(--bad)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:700}
+.fb[hidden]{display:none}
+.fb.ok{background:var(--ok-bg);color:#17512F} .fb.bad{background:var(--bad-bg);color:#7D2517}
+.fb strong{font-family:var(--head);font-size:1.15rem;display:block}
+.next{margin-top:14px}
+.next[hidden]{display:none}
+
+/* Hasil */
+.res-head{text-align:center}
+.res-name{font-weight:800;color:var(--muted);margin:0}
+.res-score{font-family:var(--head);font-weight:700;font-size:5rem;line-height:1;color:var(--deep);margin:6px 0 0}
+.res-score small{font-size:1.6rem;color:var(--muted);font-weight:600}
+.res-msg{font-family:var(--head);font-size:1.35rem;color:var(--green);margin:6px 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.stat{background:#F3F8EE;border-radius:14px;padding:10px 6px;text-align:center}
+.stat b{display:block;font-family:var(--head);font-size:1.5rem;color:var(--deep)}
+.stat span{font-size:.88rem;color:var(--muted);font-weight:700}
+.review{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.review li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem}
+.review li.ok{border-left:6px solid var(--ok)} .review li.bad{border-left:6px solid var(--bad)}
+.review .t{font-weight:800}
+.review .a{color:var(--muted)}
+.btns{display:grid;gap:10px}
+.toast{min-height:1.4em;text-align:center;font-weight:800;color:var(--deep);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:560px){.btns{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="hills" aria-hidden="true">
+  <svg viewBox="0 0 800 160" preserveAspectRatio="none">
+    <path d="M0 110 C80 60 140 70 220 105 C300 140 340 60 430 70 C520 80 560 130 650 95 C710 72 760 80 800 100 L800 160 L0 160Z" fill="#8FBF9F" opacity=".55"/>
+    <path d="M0 130 C70 95 150 100 230 125 C320 150 380 100 470 108 C560 116 620 150 710 125 C750 114 780 116 800 122 L800 160 L0 160Z" fill="#3FA37C" opacity=".75"/>
+    <path d="M0 148 C90 128 170 138 260 148 C350 158 420 132 520 138 C620 144 700 158 800 142 L800 160 L0 160Z" fill="#0E4D36"/>
+    <path d="M0 140 C90 120 170 130 260 140 C350 150 420 124 520 130 C620 136 700 150 800 134" fill="none" stroke="#D9A441" stroke-width="1.6" opacity=".8"/>
+  </svg>
+</div>
+
+<main>
+  <!-- 1. IDENTITAS -->
+  <section class="screen" id="s-intro">
+    <span class="pill">Kuis KBU · IPS Kelas VIII</span>
+    <div class="card">
+      <h1 class="intro-title">Seberapa paham kamu tentang KBU?</h1>
+      <p class="intro-sub">Potensi Pengembangan Kawasan Bandung Utara dari sudut pandang sejarah, geografi, ekonomi, dan sosiologi.</p>
+      <ul class="facts">
+        <li>5 soal</li>
+        <li>30 detik tiap soal</li>
+        <li>Skor maksimal 100</li>
+      </ul>
+      <label for="nama">Nama lengkap</label>
+      <input type="text" id="nama" autocomplete="name" maxlength="40" placeholder="Tulis namamu">
+      <label for="kelas">Kelas</label>
+      <input type="text" id="kelas" maxlength="12" placeholder="Contoh: VIII-A">
+      <div class="hint" id="hint" role="alert"></div>
+      <button class="btn" id="btn-start" type="button">Mulai kuis</button>
+    </div>
+  </section>
+
+  <!-- 2. KUIS -->
+  <section class="screen" id="s-quiz" hidden>
+    <div class="topbar">
+      <span class="who" id="who"></span>
+      <span class="chips"><span class="chip" id="chip-no"></span><span class="chip" id="chip-score"></span></span>
+    </div>
+    <div class="timer" role="timer" aria-label="Sisa waktu">
+      <div class="timer-fill" id="timer-fill"></div>
+      <div class="timer-num" id="timer-num">30</div>
+    </div>
+    <div class="card">
+      <div class="qno" id="qno"></div>
+      <div class="q" id="q"></div>
+      <div class="opts" id="opts"></div>
+      <div class="fb" id="fb" hidden aria-live="polite"></div>
+      <button class="btn next" id="btn-next" type="button" hidden>Soal berikutnya</button>
+    </div>
+  </section>
+
+  <!-- 3. HASIL -->
+  <section class="screen" id="s-result" hidden>
+    <span class="pill">Hasil kuismu</span>
+    <div class="card">
+      <div class="res-head">
+        <p class="res-name" id="r-name"></p>
+        <p class="res-score"><span id="r-score">0</span><small>/100</small></p>
+        <p class="res-msg" id="r-msg"></p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="r-ok">0</b><span>Benar</span></div>
+        <div class="stat"><b id="r-bad">0</b><span>Salah</span></div>
+        <div class="stat"><b id="r-time">0 dtk</b><span>Waktu total</span></div>
+      </div>
+      <ul class="review" id="review"></ul>
+      <div class="btns">
+        <button class="btn" id="btn-again" type="button">Main lagi</button>
+        <button class="btn alt" id="btn-copy" type="button">Salin hasil</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var TIME_PER_Q = 30;     // detik per soal
+  var POINT_PER_Q = 20;    // 5 soal x 20 = 100
+
+  var BANK = [
+    { q:"Sebuah kafe akan dibangun di lereng KBU yang merupakan daerah resapan air. Dampak yang paling mungkin bagi Kota Bandung di hilir adalah…",
+      o:["Udara kota menjadi semakin sejuk",
+         "Limpasan air meningkat sehingga genangan dan banjir kiriman lebih mudah terjadi",
+         "Cadangan air tanah bertambah banyak",
+         "Sungai Cikapundung tidak lagi menerima air"],
+      a:1, why:"Lahan terbangun kedap air: peresapan rendah, limpasan besar dan cepat mengalir ke hilir." },
+    { q:"Udara sejuk dan pemandangan perbukitan masih menjadi daya tarik KBU dari masa kolonial hingga kini. Hal ini merupakan contoh konsep…",
+      o:["Kronologi","Ruang","Kesinambungan","Perubahan"],
+      a:2, why:"Kesinambungan adalah hal yang bertahan dari waktu ke waktu." },
+    { q:"Pemilik lahan menjual kebunnya untuk dibangun vila. Hasil kebun atau agrowisata yang hilang setiap tahun beserta manfaat lingkungannya disebut…",
+      o:["Biaya peluang","Eksternalitas","Pajak lahan","Subsidi"],
+      a:0, why:"Biaya peluang adalah nilai terbaik dari pilihan lain yang harus dilepas." },
+    { q:"Warga yang terganggu macet berselisih dengan pedagang yang diuntungkan keramaian wisata. Cara penyelesaian yang paling tepat adalah…",
+      o:["Salah satu pihak mengalah tanpa dibicarakan",
+         "Menutup seluruh usaha wisata",
+         "Membiarkan karena konflik akan selesai sendiri",
+         "Musyawarah dan mediasi untuk kesepakatan bersama"],
+      a:3, why:"Konflik dikelola lewat musyawarah, mediasi, dan aturan yang disepakati bersama." },
+    { q:"Rekomendasi pengembangan KBU yang paling berkelanjutan adalah…",
+      o:["Membangun kafe sebanyak mungkin di lereng demi pendapatan",
+         "Agrowisata dengan pembatasan pengunjung dan area resapan di setiap bangunan",
+         "Menjual semua lahan kebun kepada pengembang",
+         "Melarang seluruh kegiatan warga di kawasan"],
+      a:1, why:"Pembangunan berkelanjutan memenuhi kebutuhan masa kini tanpa mengurangi kemampuan generasi mendatang." }
+  ];
+
+  var $ = function(id){ return document.getElementById(id); };
+  var LETTERS = ["A","B","C","D"];
+
+  var state = { nama:"", kelas:"", qs:[], i:0, score:0, answers:[], deadline:0, raf:0, locked:false, qStart:0 };
+
+  function shuffle(arr){
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function show(id){
+    ["s-intro","s-quiz","s-result"].forEach(function(s){ $(s).hidden = (s !== id); });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- identitas ---------- */
+  function start(){
+    var nama = $("nama").value.trim().replace(/\s+/g," ");
+    var kelas = $("kelas").value.trim();
+    if (nama.length < 2) { $("hint").textContent = "Isi nama lengkapmu dulu ya."; $("nama").focus(); return; }
+    if (!kelas) { $("hint").textContent = "Isi kelasmu dulu ya."; $("kelas").focus(); return; }
+    $("hint").textContent = "";
+    state.nama = nama; state.kelas = kelas;
+    begin();
+  }
+
+  function begin(){
+    // urutan soal dan pilihan diacak tiap kali main
+    state.qs = shuffle(BANK).map(function(item){
+      var idx = shuffle([0,1,2,3]);
+      return { q:item.q, o:idx.map(function(k){ return item.o[k]; }), a:idx.indexOf(item.a), why:item.why };
+    });
+    state.i = 0; state.score = 0; state.answers = [];
+    $("who").textContent = state.nama + " · " + state.kelas;
+    show("s-quiz");
+    renderQ();
+  }
+
+  /* ---------- soal ---------- */
+  function renderQ(){
+    var item = state.qs[state.i];
+    state.locked = false;
+    $("chip-no").textContent = "Soal " + (state.i + 1) + "/" + state.qs.length;
+    $("chip-score").textContent = "Skor " + state.score;
+    $("qno").textContent = "Soal " + (state.i + 1);
+    $("q").textContent = item.q;
+    var box = $("opts"); box.innerHTML = "";
+    item.o.forEach(function(text, k){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.dataset.k = k;
+      var key = document.createElement("span"); key.className = "k"; key.textContent = LETTERS[k];
+      var label = document.createElement("span"); label.textContent = text;
+      b.appendChild(key); b.appendChild(label);
+      b.addEventListener("click", function(){ answer(k); });
+      box.appendChild(b);
+    });
+    $("fb").hidden = true; $("fb").className = "fb";
+    $("btn-next").hidden = true;
+    state.qStart = Date.now();
+    state.deadline = state.qStart + TIME_PER_Q * 1000;
+    cancelAnimationFrame(state.raf);
+    tick();
+  }
+
+  function tick(){
+    var left = Math.max(0, state.deadline - Date.now());
+    var pct = left / (TIME_PER_Q * 1000) * 100;
+    var fill = $("timer-fill");
+    fill.style.width = pct + "%";
+    fill.className = "timer-fill" + (left <= 5000 ? " low" : left <= 10000 ? " warn" : "");
+    $("timer-num").textContent = Math.ceil(left / 1000);
+    if (left <= 0) { if (!state.locked) answer(-1); return; }
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function answer(k){
+    if (state.locked) return;
+    state.locked = true;
+    cancelAnimationFrame(state.raf);
+    var item = state.qs[state.i];
+    var spent = Math.min(TIME_PER_Q, (Date.now() - state.qStart) / 1000);
+    var timeout = (k === -1);
+    var right = (k === item.a);
+    if (right) state.score += POINT_PER_Q;
+    state.answers.push({ q:item.q, chosen: timeout ? null : item.o[k], correct:item.o[item.a], right:right, timeout:timeout, spent:spent });
+
+    var btns = $("opts").querySelectorAll(".opt");
+    btns.forEach(function(b, idx){
+      b.disabled = true;
+      var tag;
+      if (idx === item.a) { b.classList.add("ok"); tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "Benar"; b.appendChild(tag); }
+      else if (idx === k) { b.classList.add("bad"); tag = document.createElement("span"); tag.className = "tag"; tag.textContent = "Salah"; b.appendChild(tag); }
+    });
+
+    var fb = $("fb");
+    fb.className = "fb " + (right ? "ok" : "bad");
+    fb.innerHTML = "";
+    var h = document.createElement("strong");
+    h.textContent = right ? "Benar! +" + POINT_PER_Q + " poin" : (timeout ? "Waktu habis" : "Salah");
+    var p = document.createElement("span");
+    p.textContent = (right ? "" : "Jawaban yang tepat: " + LETTERS[item.a] + ". ") + item.why;
+    fb.appendChild(h); fb.appendChild(p);
+    fb.hidden = false;
+
+    $("chip-score").textContent = "Skor " + state.score;
+    var last = (state.i === state.qs.length - 1);
+    var nx = $("btn-next");
+    nx.textContent = last ? "Lihat hasil" : "Soal berikutnya";
+    nx.hidden = false;
+    nx.focus({ preventScroll:true });
+  }
+
+  function next(){
+    if (state.i < state.qs.length - 1) { state.i++; renderQ(); }
+    else finish();
+  }
+
+  /* ---------- hasil ---------- */
+  function finish(){
+    var ok = state.answers.filter(function(a){ return a.right; }).length;
+    var total = state.answers.length;
+    var secs = Math.round(state.answers.reduce(function(s,a){ return s + a.spent; }, 0));
+    $("r-name").textContent = state.nama + " · " + state.kelas;
+    $("r-score").textContent = state.score;
+    $("r-ok").textContent = ok;
+    $("r-bad").textContent = total - ok;
+    $("r-time").textContent = secs + " dtk";
+    var msg = state.score >= 100 ? "Sempurna! Kamu paham betul tentang KBU."
+            : state.score >= 80 ? "Hebat! Pemahamanmu sudah kuat."
+            : state.score >= 60 ? "Bagus! Tinggal sedikit lagi."
+            : "Ayo coba lagi. Pelajari materinya dan main sekali lagi.";
+    $("r-msg").textContent = msg;
+
+    var ul = $("review"); ul.innerHTML = "";
+    state.answers.forEach(function(a, n){
+      var li = document.createElement("li"); li.className = a.right ? "ok" : "bad";
+      var t = document.createElement("div"); t.className = "t";
+      t.textContent = (n + 1) + ". " + (a.right ? "Benar" : (a.timeout ? "Waktu habis" : "Salah"));
+      var d = document.createElement("div"); d.className = "a";
+      d.textContent = a.right ? a.correct : ((a.timeout ? "Tidak dijawab" : "Jawabanmu: " + a.chosen) + " | Yang tepat: " + a.correct);
+      li.appendChild(t); li.appendChild(d); ul.appendChild(li);
+    });
+    $("toast").textContent = "";
+    show("s-result");
+  }
+
+  function resultText(){
+    var ok = state.answers.filter(function(a){ return a.right; }).length;
+    return "Hasil Kuis KBU (IPS Kelas VIII)\nNama: " + state.nama + "\nKelas: " + state.kelas +
+           "\nSkor: " + state.score + "/100\nBenar: " + ok + " dari " + state.answers.length;
+  }
+
+  function copyResult(){
+    var text = resultText();
+    function done(m){ $("toast").textContent = m; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done("Hasil disalin. Tempel ke chat gurumu."); }, fallback);
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var okc = false; try { okc = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      done(okc ? "Hasil disalin. Tempel ke chat gurumu." : "Tidak bisa menyalin. Tangkap layar halaman ini ya.");
+    }
+  }
+
+  /* ---------- event ---------- */
+  $("btn-start").addEventListener("click", start);
+  ["nama","kelas"].forEach(function(id){
+    $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") start(); });
+  });
+  $("btn-next").addEventListener("click", next);
+  $("btn-again").addEventListener("click", begin);
+  $("btn-copy").addEventListener("click", copyResult);
+  document.addEventListener("keydown", function(e){
+    if ($("s-quiz").hidden || state.locked) return;
+    var k = LETTERS.indexOf(e.key.toUpperCase());
+    if (k === -1) k = ["1","2","3","4"].indexOf(e.key);
+    if (k > -1 && k < 4) answer(k);
+  });
+})();
+</script>
+</body>
+</html>
